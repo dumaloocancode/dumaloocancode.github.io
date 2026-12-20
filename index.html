@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parthsarathi Dwivedi</title>
+<meta name="description" content="Parthsarathi Dwivedi: computer science graduate interested in AI inference systems, interpretability and AI safety research. Builds in C++20 and PyTorch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #14181f;
+    --muted: #5b6472;
+    --rule: #e4e7ec;
+    --tag: #f3f5f8;
+    --accent: #1f4fd8;
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1217;
+      --ink: #e8eaee;
+      --muted: #98a1ae;
+      --rule: #232832;
+      --tag: #181d25;
+      --accent: #7aa2ff;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-top: 4.5rem; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+  a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Nav */
+  header.nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 3.5rem; }
+  .brand { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.4rem; flex-wrap: wrap; justify-content: flex-end; }
+  .nav ul a { font-size: 0.9rem; color: var(--muted); text-decoration: none; }
+  .nav ul a:hover { color: var(--ink); }
+
+  /* Hero */
+  .hero { padding: 4.5rem 0 3.5rem; }
+  .hero .wrap { display: flex; gap: 2.5rem; align-items: center; }
+  .photo {
+    flex: none; width: 168px; height: 168px; border-radius: 50%;
+    background: var(--tag); border: 1px solid var(--rule);
+    position: relative; overflow: hidden; display: grid; place-items: center;
+    font-family: var(--serif); font-size: 2.6rem; color: var(--muted);
+  }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.2rem, 5vw, 3.1rem); line-height: 1.1; margin: 0 0 0.9rem; letter-spacing: -0.01em; }
+  .hero .role { margin: 0; color: var(--ink); }
+  .hero .role + .role { color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.6rem; }
+  .btn {
+    display: inline-block; padding: 0.45rem 1rem; border: 1px solid var(--rule);
+    border-radius: 6px; font-size: 0.9rem; text-decoration: none; color: var(--ink);
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .btn.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* Sections */
+  section { border-top: 1px solid var(--rule); padding: 3.5rem 0; }
+  .label { margin: 0 0 0.4rem; font-size: 0.85rem; color: var(--accent); font-weight: 500; }
+  h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.6rem, 3.2vw, 2.05rem); line-height: 1.2; margin: 0 0 2rem; letter-spacing: -0.005em; }
+  h2.has-intro { margin-bottom: 0.6rem; }
+  .intro { margin: 0 0 2rem; color: var(--muted); }
+  h3 { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; line-height: 1.3; margin: 0; }
+  h4 { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; margin: 0 0 0.6rem; }
+
+  /* About */
+  .about { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 3.5rem; }
+  .about p { margin: 0 0 1rem; max-width: 62ch; }
+  .side h4:not(:first-child) { margin-top: 2rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+  .tags li { background: var(--tag); border-radius: 4px; padding: 0.15rem 0.55rem; font-size: 0.84rem; color: var(--muted); }
+  .contact { font-size: 0.92rem; margin: 0; list-style: none; padding: 0; }
+  .contact li { margin-bottom: 0.25rem; overflow-wrap: anywhere; }
+
+  /* Entries: quiet date/category column on the left */
+  .entry { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0 2rem; padding: 1.6rem 0; border-top: 1px solid var(--rule); }
+  .entry:first-of-type { border-top: 0; padding-top: 0; }
+  .entry .when { color: var(--muted); font-size: 0.88rem; padding-top: 0.25rem; }
+  .entry .org { margin: 0.15rem 0 0.7rem; color: var(--muted); font-size: 0.93rem; }
+  .entry ul.points { margin: 0 0 0.9rem; padding-left: 1.1rem; max-width: 66ch; }
+  .entry ul.points li { margin-bottom: 0.45rem; }
+  .entry p.plain { margin: 0.5rem 0 0.9rem; max-width: 66ch; }
+  .entry .org + p.plain { margin-top: 0; }
+  .entry h3 + p.plain { margin-top: 0.5rem; }
+  .entry .tags { margin-top: 0.2rem; }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--rule); padding: 2.5rem 0 3rem; font-size: 0.9rem; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+  footer p { margin: 0; }
+  footer .name { font-family: var(--serif); font-size: 1.05rem; color: var(--ink); font-weight: 600; margin-bottom: 0.2rem; }
+  footer ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: flex-start; }
+  footer ul a { text-decoration: none; }
+
+  @media (max-width: 760px) {
+    .nav ul { gap: 0.9rem; }
+    .nav ul li:nth-child(n+4):not(:last-child) { display: none; }
+    .hero { padding: 3rem 0 2.5rem; }
+    .hero .wrap { flex-direction: column; align-items: flex-start; gap: 1.6rem; }
+    .photo { width: 120px; height: 120px; font-size: 2rem; }
+    .about { grid-template-columns: 1fr; gap: 2.5rem; }
+    .entry { grid-template-columns: 1fr; gap: 0.25rem; }
+    .entry .when { order: -1; padding-top: 0; }
+    section { padding: 2.75rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#home">Parthsarathi Dwivedi</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="https://github.com/dumaloocancode" target="_blank" rel="noopener">GitHub ↗</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Home -->
+  <div class="hero" id="home">
+    <div class="wrap">
+      <div class="photo">
+        <span aria-hidden="true">PD</span>
+        <img src="assets/photo.jpg" alt="Parthsarathi Dwivedi" onerror="this.remove()">
+      </div>
+      <div>
+        <h1>Parthsarathi Dwivedi</h1>
+        <p class="role">Computer Science graduate · B.E. CSE (AI/ML), Chandigarh University</p>
+        <p class="role">B.S. Data Science and Applications · IIT Madras, expected May 2027</p>
+        <p class="role">Interested in AI inference systems and AI safety research</p>
+        <div class="links">
+          <a class="btn primary" href="https://github.com/dumaloocancode" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+          <a class="btn" href="https://substack.com/@psdefinitely" target="_blank" rel="noopener">Substack</a>
+          <a class="btn" href="https://medium.com/@01psdwivedii" target="_blank" rel="noopener">Medium</a>
+          <a class="btn" href="mailto:01psdwivedii@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section id="about">
+    <div class="wrap">
+      <p class="label">About</p>
+      <h2>AI inference systems and AI safety</h2>
+      <div class="about">
+        <div>
+          <p>I’m a computer science graduate (B.E., AI/ML Hons., Chandigarh University, 2025) pursuing a B.S. in Data Science and Applications at IIT Madras alongside it, expected May 2027. I want to do research where AI inference systems meet AI safety: making LLM inference efficient, and making the tools used to inspect and steer models cheap enough to run during inference.</p>
+          <p>I’m currently working through a self-directed research roadmap: building transformers and KV caching from scratch in PyTorch, reading model internals with hooks and probes, and writing GPU kernels in Triton. In C++20, I’m building Quacky, a cross-platform build system. I previously interned as a Software Engineer at Evify Systems, and I’ve done data analytics work, including a supply chain and sales analysis for a capital equipment manufacturer.</p>
+        </div>
+        <aside class="side">
+          <h4>Research Interests</h4>
+          <ul class="tags">
+            <li>AI Inference Systems</li>
+            <li>KV Cache Optimisation</li>
+            <li>GPU Kernels (Triton)</li>
+            <li>Mechanistic Interpretability</li>
+            <li>Activation Steering</li>
+            <li>Hallucination Detection</li>
+            <li>AI Safety</li>
+          </ul>
+          <h4>Contact</h4>
+          <ul class="contact">
+            <li><a href="mailto:01psdwivedii@gmail.com">01psdwivedii@gmail.com</a></li>
+            <li><a href="tel:+918779175139">+91-8779175139</a></li>
+            <li><a href="https://github.com/dumaloocancode" target="_blank" rel="noopener">github.com/dumaloocancode</a></li>
+            <li><a href="https://substack.com/@psdefinitely" target="_blank" rel="noopener">Substack: @psdefinitely</a></li>
+            <li><a href="https://medium.com/@01psdwivedii" target="_blank" rel="noopener">Medium: @01psdwivedii</a></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research -->
+  <section id="research">
+    <div class="wrap">
+      <p class="label">Research</p>
+      <h2 class="has-intro">Current Focus</h2>
+      <p class="intro">Self-directed study, in progress.</p>
+
+      <article class="entry">
+        <div class="when">Systems</div>
+        <div>
+          <h3>Efficient LLM inference</h3>
+          <p class="plain">Building GPT-2 and Llama-style transformers in pure PyTorch with KV caching, then optimising them: KV cache eviction and int8 quantisation, GPU memory profiling, and custom fused kernels in Triton. Performance is measured as time-to-first-token, time-per-output-token and VRAM.</p>
+          <ul class="tags"><li>PyTorch</li><li>KV cache</li><li>Triton</li><li>torch.profiler</li><li>Quantisation</li></ul>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="when">Safety</div>
+        <div>
+          <h3>Interpretability and AI safety</h3>
+          <p class="plain">Studying how model internals can be read and steered: the residual stream and the logit lens, forward hooks, linear probes that detect hallucinations from hidden states, and contrastive activation steering for behaviours such as sycophancy.</p>
+          <ul class="tags"><li>Logit lens</li><li>Linear probes</li><li>Activation steering</li><li>Forward hooks</li><li>TransformerLens</li><li>nnsight</li></ul>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="when">Goal</div>
+        <div>
+          <h3>Where the two meet</h3>
+          <p class="plain">Making behavioural control and detection cheap enough to run during inference, by fusing steering and probe scoring into existing kernels, and evaluating them on both systems metrics (TTFT, TPOT, VRAM) and behavioural metrics (TruthfulQA, GSM8K, sycophancy rate).</p>
+          <ul class="tags"><li>TruthfulQA</li><li>GSM8K</li><li>TTFT / TPOT</li></ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="wrap">
+      <p class="label">Work</p>
+      <h2>Experience</h2>
+
+      <article class="entry">
+        <div class="when">Feb 2025 – Jul 2025</div>
+        <div>
+          <h3>Software Engineer Intern</h3>
+          <p class="org">Evify Systems</p>
+          <ul class="points">
+            <li>Built a cross-platform mobile application in Expo + TypeScript for an auction-based marketplace, covering listing creation, bid placement, and real-time auction state on both iOS and Android from a single codebase.</li>
+            <li>Developed the companion web application and designed the PostgreSQL schema backing users, listings, bids, and transaction history, including the query patterns for bid history and auction closure.</li>
+            <li>Deployed and operated the backend on AWS, handling environment configuration, storage for user-uploaded media, and release builds for both platforms.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="when">May 2024 – Jan 2025</div>
+        <div>
+          <h3>Volunteer</h3>
+          <p class="org">United Nations Association – Orange County (UNA-OC)</p>
+          <ul class="points">
+            <li>Maintained the organisation’s public website, handling content updates and layout changes for an international non-profit audience.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="wrap">
+      <p class="label">Selected</p>
+      <h2>Projects</h2>
+
+      <article class="entry">
+        <div class="when">Ongoing</div>
+        <div>
+          <h3>Quacky</h3>
+          <p class="org">Cross-platform build system</p>
+          <ul class="points">
+            <li>Building a cross-platform build system in C++20 with a custom Target–Dependency model that parses build specifications via a Flex/Bison lexer-parser front end.</li>
+            <li>Implemented a Directed Acyclic Graph engine with topological sort to compute optimal build order and detect circular dependencies before execution.</li>
+            <li>Designing a multi-threaded task scheduler with a work-stealing thread pool for parallel builds, plus content-hash-based caching so unchanged targets are skipped between runs.</li>
+          </ul>
+          <ul class="tags"><li>C++20</li><li>Flex</li><li>Bison</li><li>CMake</li></ul>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="when">May 2025</div>
+        <div>
+          <h3>De-slexia</h3>
+          <p class="org">Chrome extension for reading accessibility</p>
+          <ul class="points">
+            <li>Published a Chrome extension for reading accessibility with live font resizing, dark mode, dyslexia-friendly font substitution, and in-browser text-to-speech, adopted by 300+ users across multiple geographies.</li>
+            <li>Built a dynamic link-preview system using iframe injection and event-based toggles, letting users preview destinations on Ctrl+Shift+Click without leaving the page.</li>
+            <li>Used Chrome’s scripting API for DOM manipulation and Local Storage for cross-session state persistence.</li>
+          </ul>
+          <ul class="tags"><li>JavaScript</li><li>Chrome Extension APIs</li></ul>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="when">Feb 2026 – Jun 2026</div>
+        <div>
+          <h3>Supply Chain &amp; Sales Analytics</h3>
+          <p class="org">B2B capital equipment manufacturer</p>
+          <ul class="points">
+            <li>Digitised and analysed 3,138 BOM components and 187 sales inquiries for an industrial machinery firm operating with no reorder points, no demand forecasting, and procurement driven entirely by managerial intuition.</li>
+            <li>Applied ABC–SDE inventory classification to surface that 20% of components drove 80% (₹3.3 Cr) of procurement spend, and isolated 13 high-value/scarce items representing single points of failure in the supply chain.</li>
+            <li>Built EMA and SMA time-series forecasts on monthly revenue, quantifying a seasonal swing from ₹1 Cr+ summer peaks to sub-₹40 L winter troughs, and converted this into concrete procurement trigger months.</li>
+            <li>Recommendations targeted approximately ₹70 L in avoidable capital lock-up and carrying cost, alongside a root-cause analysis tracing a 79% quotation-stage drop-off to the absence of zone-based pricing.</li>
+          </ul>
+          <ul class="tags"><li>Python</li><li>Excel</li></ul>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="when">Feb 2025</div>
+        <div>
+          <h3>QuizCraft</h3>
+          <p class="org">Exam preparation web application</p>
+          <p class="plain">Full-stack web application for student exam preparation with authenticated user accounts, quiz attempts, and per-user progress tracking.</p>
+          <ul class="tags"><li>Python</li><li>Flask</li><li>SQLAlchemy</li><li>SQLite</li><li>Jinja2</li></ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="wrap">
+      <p class="label">Toolkit</p>
+      <h2>Skills</h2>
+
+      <div class="entry">
+        <div class="when">Languages</div>
+        <ul class="tags"><li>C++ (C++20)</li><li>C</li><li>Python</li><li>TypeScript / JavaScript</li><li>SQL</li></ul>
+      </div>
+      <div class="entry">
+        <div class="when">ML &amp; Analytics</div>
+        <ul class="tags"><li>PyTorch</li><li>pandas</li><li>NumPy</li><li>scikit-learn</li><li>Matplotlib</li></ul>
+      </div>
+      <div class="entry">
+        <div class="when">Currently learning</div>
+        <ul class="tags"><li>Transformer internals</li><li>KV caching</li><li>Triton &amp; GPU kernels</li><li>GPU profiling</li><li>Mechanistic interpretability</li></ul>
+      </div>
+      <div class="entry">
+        <div class="when">Systems</div>
+        <ul class="tags"><li>Concurrency (mutexes, semaphores)</li><li>Memory management</li><li>CMake</li><li>Git</li></ul>
+      </div>
+      <div class="entry">
+        <div class="when">Backend &amp; Data</div>
+        <ul class="tags"><li>FastAPI</li><li>Flask</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>SQLite</li><li>REST APIs</li></ul>
+      </div>
+      <div class="entry">
+        <div class="when">Cloud &amp; Tooling</div>
+        <ul class="tags"><li>AWS</li><li>Docker</li><li>GitHub Actions</li><li>Linux</li><li>VS Code</li></ul>
+      </div>
+      <div class="entry">
+        <div class="when">Frontend</div>
+        <ul class="tags"><li>React / React Native</li><li>Expo</li><li>TailwindCSS</li><li>shadcn/ui</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <div class="wrap">
+      <p class="label">Background</p>
+      <h2>Education &amp; Certifications</h2>
+
+      <article class="entry">
+        <div class="when">Expected May 2027</div>
+        <div>
+          <h3>B.S. Data Science and Applications</h3>
+          <p class="org">Indian Institute of Technology Madras</p>
+          <p class="plain">Pursued concurrently with the degree below.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="when">2021 – May 2025</div>
+        <div>
+          <h3>B.E. Computer Science and Engineering</h3>
+          <p class="org">Chandigarh University</p>
+          <p class="plain">Specialization in AI/ML (Hons.)</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="when">2023</div>
+        <div>
+          <h3>Google Data Analytics Professional Certificate</h3>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="when">2023</div>
+        <div>
+          <h3>Advanced Machine Learning on Google Cloud</h3>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section id="achievements">
+    <div class="wrap">
+      <p class="label">Recognition</p>
+      <h2>Achievements</h2>
+
+      <article class="entry">
+        <div class="when">Jan 2020</div>
+        <div>
+          <h3>Unified International Mathematics Olympiad: National Rank 10</h3>
+          <p class="org">Unified Council</p>
+          <p class="plain">Ranked 10th among the top 100 national achievers of the class in UIMO-2020.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="when">Nov 2019</div>
+        <div>
+          <h3>National Science Olympiad, Level 1: Zonal Rank 23</h3>
+          <p class="org">Science Olympiad Foundation (SOF)</p>
+          <p class="plain">Maharashtra &amp; Goa Zone. Awarded a Medal of Distinction for Performance Excellence at the Zonal level.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="when">Feb 2020</div>
+        <div>
+          <h3>SOF Mathematics and Science Olympiads</h3>
+          <p class="org">Science Olympiad Foundation (SOF)</p>
+          <p class="plain">Zonal Rank 56 in the International Mathematics Olympiad and Zonal Rank 59 in the National Science Olympiad, Maharashtra &amp; Goa Zone.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="name">Parthsarathi Dwivedi</p>
+      <p><a href="mailto:01psdwivedii@gmail.com">01psdwivedii@gmail.com</a></p>
+    </div>
+    <ul>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+      <li><a href="https://github.com/dumaloocancode" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://substack.com/@psdefinitely" target="_blank" rel="noopener">Substack</a></li>
+      <li><a href="https://medium.com/@01psdwivedii" target="_blank" rel="noopener">Medium</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
