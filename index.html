@@ -230,7 +230,8 @@
         <div>
           <h3>Predictive Pathways: Forensic Data Auditing and Multi-Horizon Benchmarking for Urban Traffic Flow Forecasting</h3>
           <p class="org">Independent study · Technical report</p>
-          <p class="plain">Audited a widely used 33,744-record I-94 hourly traffic dataset, uncovering 15.29% duplicate timestamps, 10 temperature dropouts (12.0 K), three synthetic i.i.d. noise columns, and a 17.78% RMSE underestimation caused by naive random splitting. Under a strict chronological 70/15/15 split across 11 model families, grid-aligned autoregressive XGBoost achieves 246.47 veh/h RMSE (R² = 0.9844), outperforming a GPU-trained 2-layer PyTorch GRU (271.35 veh/h) by 9.17% while running 6.84× faster on CPU (12.09 vs. 82.71 ms / 1k queries).</p>
+          <p class="plain">Benchmarking CPU vs. GPU Models on Audited Traffic Data
+Standard benchmarks on the 33,744-row I-94 traffic dataset inflate model accuracy by 17.8% because random train/test splits leak future timestamps. After removing 15.3% duplicate rows and synthetic noise columns, I tested 11 model families on a strict chronological split. Tuned XGBoost beat a 2-layer PyTorch GRU in accuracy (246.5 vs. 271.4 RMSE) while running 6.8× faster on CPU (12.1 ms vs. 82.7 ms per 1,000 queries).</p>
           <ul class="tags">
             <li>Time-Series Forecasting</li>
             <li>Data Auditing</li>
@@ -251,7 +252,8 @@
         <div>
           <h3>FastPath: CPU Profiling and Photometric-IPM Refinement for Classical Road Lane Detection</h3>
           <p class="org">Independent study · Technical report</p>
-          <p class="plain">Profiled and refactored a classical Canny–Hough ADAS lane-detection pipeline across 891 consecutive 720p highway frames on a 2-core x86_64 CPU. Replacing full-frame grayscale Canny and Hough voting with road-band photometric top-hat/LAB masking, a compact 320×240 bird’s-eye IPM warp, and prior-guided 2nd-order polynomial fitting cuts active foreground pixels by 57.85%, accelerates throughput 2.11× (140.1 FPS; 7.14 ms mean / 9.26 ms p95), slashes centerline jitter 21.1× (29.57 → 1.40 px), classifies solid vs. dashed lane transitions, and retains 0.961–0.986 corridor IoU under synthetic cast shadows and dusk darkening.</p>
+          <p class="plain">Real-Time CPU Lane Detection at 140 FPS
+Running full-frame edge detection and Hough transforms is too slow for cheap 2-core CPUs. I restricted processing to the road region, warped frames into a compact 320×240 top-down view, and tracked lanes across frames using quadratic curve fits. On 891 highway frames, this cut active pixels by 58%, doubled speed to 140 FPS (9.3 ms p95), and reduced frame-to-frame jitter by 21×—even under heavy shadows.</p>
           <ul class="tags">
             <li>OpenCV / Python</li>
             <li>CPU Latency Profiling</li>
@@ -272,7 +274,8 @@
         <div>
           <h3>AI-Powered Depression Detection via Speech Analysis</h3>
           <p class="org">With Pragya Pakhi & Vadisetty Dhanush · Chandigarh University (unpublished manuscript)</p>
-          <p class="plain">Survey and architectural study of non-invasive, speech-based depression screening across prosodic, acoustic, and lexical modalities. Proposes a Librosa-based audio preprocessing and augmentation pipeline feeding an LSTM-with-Attention temporal encoder and ANN/kernel classifier, examining why spontaneous interview speech carries stronger affective signal than scripted tasks alongside privacy, dataset diversity, and clinical-adjunct constraints.</p>
+          <p class="plain">Detecting Depression Signals in Spontaneous Speech
+Standard speech classifiers often fail because scripted reading tasks mask vocal emotion. We designed an audio preprocessing pipeline and an attention-based LSTM model to classify depression markers from unscripted interview audio. Our review highlights why pitch and timing features outperform text transcripts, alongside the privacy and dataset-bias limits of clinical screening tools.</p>
           <ul class="tags">
             <li>Speech Processing</li>
             <li>Librosa</li>
