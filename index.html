@@ -247,6 +247,27 @@
       </article>
 
       <article class="entry">
+        <div class="when">Tech Report · 2024</div>
+        <div>
+          <h3>FastPath: CPU Profiling and Photometric-IPM Refinement for Classical Road Lane Detection</h3>
+          <p class="org">Independent study · Technical report</p>
+          <p class="plain">Profiled and refactored a classical Canny–Hough ADAS lane-detection pipeline across 891 consecutive 720p highway frames on a 2-core x86_64 CPU. Replacing full-frame grayscale Canny and Hough voting with road-band photometric top-hat/LAB masking, a compact 320×240 bird’s-eye IPM warp, and prior-guided 2nd-order polynomial fitting cuts active foreground pixels by 57.85%, accelerates throughput 2.11× (140.1 FPS; 7.14 ms mean / 9.26 ms p95), slashes centerline jitter 21.1× (29.57 → 1.40 px), classifies solid vs. dashed lane transitions, and retains 0.961–0.986 corridor IoU under synthetic cast shadows and dusk darkening.</p>
+          <ul class="tags">
+            <li>OpenCV / Python</li>
+            <li>CPU Latency Profiling</li>
+            <li>Inverse Perspective Mapping</li>
+            <li>Real-Time ADAS</li>
+            <li>Perturbation Stress Testing</li>
+          </ul>
+          <p class="plain">
+            <a href="assets/FastPath.pdf" target="_blank" rel="noopener">PDF ↗</a>
+             · 
+            <a href="https://github.com/dumaloocancode/Minor-Project-Semester-5" target="_blank" rel="noopener">Code ↗</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="entry">
         <div class="when">UG Paper · 2024</div>
         <div>
           <h3>AI-Powered Depression Detection via Speech Analysis</h3>
