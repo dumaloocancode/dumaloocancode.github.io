@@ -211,46 +211,63 @@
   </section>
 
   <!-- Research -->
+  <!-- Research -->
   <section id="research">
     <div class="wrap">
       <p class="label">Research</p>
-      <h2 class="has-intro">Current Focus</h2>
-      <!-- <p class="intro">Self-directed study, in progress.</p> -->
+      <h2>Focus & Technical Writing</h2>
+
       <div class="entry">
         <div class="when">In progress</div>
         <div>
+          <h3>AI inference systems & safety</h3>
           <p class="plain">I’m learning how LLM inference works from the ground up: transformers and KV caching in PyTorch, GPU profiling, and custom kernels in Triton. Alongside that, I’m studying interpretability and AI safety methods such as hallucination probes and activation steering. My goal is to research how these safety tools can run efficiently during inference.</p>
         </div>
       </div>
 
-      <!-- <article class="entry">
-        <div class="when">Systems</div>
+      <article class="entry">
+        <div class="when">Tech Report · 2025</div>
         <div>
-          <h3>Efficient LLM inference</h3>
-          <p class="plain">Building GPT-2 and Llama-style transformers in pure PyTorch with KV caching, then optimising them: KV cache eviction and int8 quantisation, GPU memory profiling, and custom fused kernels in Triton. Performance is measured as time-to-first-token, time-per-output-token and VRAM.</p>
-          <ul class="tags"><li>PyTorch</li><li>KV cache</li><li>Triton</li><li>torch.profiler</li><li>Quantisation</li></ul>
+          <h3>Predictive Pathways: Forensic Data Auditing and Multi-Horizon Benchmarking for Urban Traffic Flow Forecasting</h3>
+          <p class="org">Independent study · Technical report</p>
+          <p class="plain">Audited a widely used 33,744-record I-94 hourly traffic dataset, uncovering 15.29% duplicate timestamps, 10 temperature dropouts (12.0 K), three synthetic i.i.d. noise columns, and a 17.78% RMSE underestimation caused by naive random splitting. Under a strict chronological 70/15/15 split across 11 model families, grid-aligned autoregressive XGBoost achieves 246.47 veh/h RMSE (R² = 0.9844), outperforming a GPU-trained 2-layer PyTorch GRU (271.35 veh/h) by 9.17% while running 6.84× faster on CPU (12.09 vs. 82.71 ms / 1k queries).</p>
+          <ul class="tags">
+            <li>Time-Series Forecasting</li>
+            <li>Data Auditing</li>
+            <li>XGBoost / LightGBM</li>
+            <li>PyTorch GRU</li>
+            <li>CPU Latency</li>
+          </ul>
+          <p class="plain">
+            <a href="assets/Predictive_Pathways__Forensic_Data_Auditing_and_Multi_Horizon_Benchmarking_for_Urban_Traffic_Flow_Forecasting.pdf" target="_blank" rel="noopener">PDF ↗</a>
+             · 
+            <a href="https://github.com/dumaloocancode/Minor-Project-Sem-6" target="_blank" rel="noopener">Code ↗</a>
+          </p>
         </div>
       </article>
 
       <article class="entry">
-        <div class="when">Safety</div>
+        <div class="when">UG Paper · 2024</div>
         <div>
-          <h3>Interpretability and AI safety</h3>
-          <p class="plain">Studying how model internals can be read and steered: the residual stream and the logit lens, forward hooks, linear probes that detect hallucinations from hidden states, and contrastive activation steering for behaviours such as sycophancy.</p>
-          <ul class="tags"><li>Logit lens</li><li>Linear probes</li><li>Activation steering</li><li>Forward hooks</li><li>TransformerLens</li><li>nnsight</li></ul>
-        </div>
-      </article>
-
-      <article class="entry">
-        <div class="when">Goal</div>
-        <div>
-          <h3>Where the two meet</h3>
-          <p class="plain">Making behavioural control and detection cheap enough to run during inference, by fusing steering and probe scoring into existing kernels, and evaluating them on both systems metrics (TTFT, TPOT, VRAM) and behavioural metrics (TruthfulQA, GSM8K, sycophancy rate).</p>
-          <ul class="tags"><li>TruthfulQA</li><li>GSM8K</li><li>TTFT / TPOT</li></ul>
+          <h3>AI-Powered Depression Detection via Speech Analysis</h3>
+          <p class="org">With Pragya Pakhi & Vadisetty Dhanush · Chandigarh University (unpublished manuscript)</p>
+          <p class="plain">Survey and architectural study of non-invasive, speech-based depression screening across prosodic, acoustic, and lexical modalities. Proposes a Librosa-based audio preprocessing and augmentation pipeline feeding an LSTM-with-Attention temporal encoder and ANN/kernel classifier, examining why spontaneous interview speech carries stronger affective signal than scripted tasks alongside privacy, dataset diversity, and clinical-adjunct constraints.</p>
+          <ul class="tags">
+            <li>Speech Processing</li>
+            <li>Librosa</li>
+            <li>LSTM + Attention</li>
+            <li>Kernel Classifiers</li>
+            <li>Privacy & Ethics</li>
+          </ul>
+          <p class="plain">
+            <a href="assets/Predictive_Pathways__Forensic_Data_Auditing_and_Multi_Horizon_Benchmarking_for_Urban_Traffic_Flow_Forecasting.pdf" target="_blank" rel="noopener">PDF ↗</a>
+             · 
+            <span style="color: var(--muted); font-size: 0.9rem;">Collaborative UG project (original codebase unavailable)</span>
+          </p>
         </div>
       </article>
     </div>
-  </section> -->
+  </section>
 
   <!-- Experience -->
   <section id="experience">
