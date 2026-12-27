@@ -188,7 +188,7 @@
       <div class="about">
         <div>
           <p>I’m a computer science graduate (B.E., AI/ML Hons., Chandigarh University, 2025) pursuing a B.S. in Data Science and Applications at IIT Madras alongside it, expected May 2027. I want to do research where AI inference systems meet AI safety: making LLM inference efficient, and making the tools used to inspect and steer models cheap enough to run during inference.</p>
-          <p>I’m currently working through a self-directed research roadmap: building transformers and KV caching from scratch in PyTorch and reading model internals with hooks and probes. In C++, I’m building Quacky, a cross-platform build system. I previously interned as a Software Engineer at Evify Systems, and I’ve done data analytics work, including a supply chain and sales analysis for a capital equipment manufacturer.</p>
+          <p>I’m currently working through a self-directed research roadmap: building transformers and KV caching from scratch in PyTorch and reading more about CoT unfaithfulness and model distillation. In C++, I’m building Quacky, a cross-platform build system. I previously interned as a Software Engineer at Evify Systems, and I’ve done data analytics work, including a supply chain and sales analysis for a capital equipment manufacturer.</p>
         </div>
         <aside class="side">
           <h4>Research Interests</h4>
@@ -225,7 +225,7 @@
         <div class="when">In progress</div>
         <div>
           <h3>AI inference systems & safety</h3>
-          <p class="plain">I’m learning how LLM inference works from the ground up: transformers and KV caching in PyTorch, GPU profiling, and custom kernels in Triton. Alongside that, I’m studying interpretability and AI safety methods such as hallucination probes and activation steering. My goal is to research how these safety tools can run efficiently during inference.</p>
+          <p class="plain">I'm learning how language models work from the ground up, starting with tensors, transformers and PyTorch. Alongside that, I'm studying chain-of-thought monitoring and knowledge distillation. I'm interested in what a reasoning model passes on when it's distilled, especially whether the student's chain of thought remains a reliable window into its behaviour. Later, I want to study how safety tools such as chain-of-thought monitors, hallucination probes and activation steering can run efficiently during inference.</p>
         </div>
       </div>
 
@@ -352,7 +352,7 @@ Standard speech classifiers often fail because scripted reading tasks mask vocal
           <h3>Quacky</h3>
           <p class="org">Cross-platform build system</p>
           <ul class="points">
-            <li>Building a cross-platform build system in C++20 with a custom Target–Dependency model that parses build specifications via a Flex/Bison lexer-parser front end.</li>
+            <li>Building a cross-platform build system in C++ with a custom Target–Dependency model that parses build specifications via a Flex/Bison lexer-parser front end.</li>
             <li>Implemented a Directed Acyclic Graph engine with topological sort to compute optimal build order and detect circular dependencies before execution.</li>
             <li>Designing a multi-threaded task scheduler with a work-stealing thread pool for parallel builds, plus content-hash-based caching so unchanged targets are skipped between runs.</li>
           </ul>
