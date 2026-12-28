@@ -216,23 +216,27 @@
 
   <!-- Research -->
   <!-- Research -->
-  <section id="research">
-    <div class="wrap">
-      <p class="label">Research</p>
-      <h2>Focus & Technical Writing</h2>
-
-      <div class="entry">
-        <div class="when">In progress</div>
-        <div>
-          <h3>AI inference systems & safety</h3>
-          <p class="plain">I'm learning how language models work from the ground up, starting with tensors, transformers and PyTorch. Alongside that, I'm studying chain-of-thought monitoring and knowledge distillation. I'm interested in what a reasoning model passes on when it's distilled, especially whether the student's chain of thought remains a reliable window into its behaviour. Later, I want to study how safety tools such as chain-of-thought monitors, hallucination probes and activation steering can run efficiently during inference.</p>
+  <article class="entry">
+    <section id="research">
+      <div class="wrap">
+        <p class="label">Research</p>
+        <h2>Focus & Technical Writing</h2>
+  
+        <div class="entry">
+          <div class="when">In progress</div>
+          <div>
+            <h3>AI inference systems & safety</h3>
+            <p class="plain">I'm learning how language models work from the ground up, starting with tensors, transformers and PyTorch. Alongside that, I'm studying chain-of-thought monitoring and knowledge distillation. I'm interested in what a reasoning model passes on when it's distilled, especially whether the student's chain of thought remains a reliable window into its behaviour. Later, I want to study how safety tools such as chain-of-thought monitors, hallucination probes and activation steering can run efficiently during inference.</p>
+          </div>
+          </div>
         </div>
-      </div>
+    </section>
+  </article>
 
       <article class="entry">
         <div class="when">Tech Report · 2025</div>
         <div>
-          <h3>Predictive Pathways: Forensic Data Auditing and Multi-Horizon Benchmarking for Urban Traffic Flow Forecasting</h3>
+          <h3>Predictive Pathways: Forensic Data Auditing and Benchmarking</h3>
           <p class="org">Independent study · Technical report</p>
           <p class="plain">Benchmarking CPU vs. GPU Models on Audited Traffic Data <br />
 Standard benchmarks on the 33,744-row I-94 traffic dataset inflate model accuracy by 17.8% because random train/test splits leak future timestamps. After removing 15.3% duplicate rows and synthetic noise columns, I tested 11 model families on a strict chronological split. Tuned XGBoost beat a 2-layer PyTorch GRU in accuracy (246.5 vs. 271.4 RMSE) while running 6.8× faster on CPU (12.1 ms vs. 82.7 ms per 1,000 queries).</p>
@@ -257,7 +261,7 @@ Standard benchmarks on the 33,744-row I-94 traffic dataset inflate model accurac
           <h3>FastPath: CPU Profiling and Photometric-IPM Refinement for Classical Road Lane Detection</h3>
           <p class="org">Independent study · Technical report</p>
           <p class="plain">Real-Time CPU Lane Detection at 140 FPS <br />
-Running full-frame edge detection and Hough transforms is too slow for cheap 2-core CPUs. I restricted processing to the road region, warped frames into a compact 320×240 top-down view, and tracked lanes across frames using quadratic curve fits. On 891 highway frames, this cut active pixels by 58%, doubled speed to 140 FPS (9.3 ms p95), and reduced frame-to-frame jitter by 21×—even under heavy shadows.</p>
+Running full-frame edge detection and Hough transforms is too slow for cheap 2-core CPUs. I restricted processing to the road region, warped frames into a compact 320×240 top-down view, and tracked lanes across frames using quadratic curve fits. On 891 highway frames, this cut active pixels by 58%, doubled speed to 140 FPS (9.3 ms p95), and reduced frame-to-frame jitter by 21×; even under heavy shadows.</p>
           <ul class="tags">
             <li>OpenCV / Python</li>
             <li>CPU Latency Profiling</li>
