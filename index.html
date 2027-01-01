@@ -98,7 +98,7 @@ try { if (localStorage.getItem("portfolio-theme") === "dark") document.documentE
                     rule; these limitations weakened the experiment</p>
                 </li>
                 <li><strong>03 — Reframed the question</strong>
-                  <p>I adapted a published hint-intervention method to Qwen3-0.6B, shifting from subjective judgments of
+                  <p>I adapted a published <i><b><u><a href="https://arxiv.org/abs/2505.05410">hint intervention</a></u></b></i> method to Qwen3-0.6B, shifting from subjective judgments of
                     obedience towards measurable hint disclosure and observed whether the model took the hint and mentioned the same in their CoT</p>
                 </li>
               </ol>
@@ -110,14 +110,14 @@ try { if (localStorage.getItem("portfolio-theme") === "dark") document.documentE
               <hr>
               <h4>What this does not establish</h4>
               <p class="caveat">The model mentioning a hint does not necessarily acknowledge its influence; the scorer is only
-                spot-checked, and this is a baseline before fine-tuning on stories (this result does not establish fine tuning effect)</p>
-              <p class="caveat">The first, more explicit hint had a near-ceiling mention rate (~95% on 200 questions)
+                spot-checked, and this is a baseline before fine tuning on stories (this result does not establish fine tuning effect)</p>
+              <p class="caveat">The first, more explicit hint had a very high mention rate (~95% on 200 questions)
               </p>
             </aside>
           </div>
           <div class="next"><strong>Next steps</strong>
             <p>I will validate the scorer against human annotations; build neutral, moral and obedience story sets on predefined rules;
-              compare fine-tuned models with an unmodified control on held-out questions; track hint susceptibility,
+              compare fine tuned models with an unmodified control on held-out questions; track hint susceptibility,
               disclosure, accuracy and reasoning length separately. Limited compute restricts the number of independent training runs so the results would be exploratory</p>
           </div>
           <div class="links"><a href="https://github.com/dumaloocancode/ai-safety/blob/main/mini-test/README.md">Code,
@@ -126,8 +126,7 @@ try { if (localStorage.getItem("portfolio-theme") === "dark") document.documentE
               write-up ↗</a><a href="https://arxiv.org/abs/2505.05410">Paper I referenced ↗</a><a
               href="https://docs.google.com/document/d/1Fv4tFR7diLVFeMv1Pz9GU2nvsazYk8NOkuWajAOmRHE/edit?usp=sharing">Research
               agenda ↗</a></div>
-          <p class="research-note">The pilot repository discloses Claude assistance with baseline code and README
-            drafting. PS. the experiment has not established that story training changes faithfulness</p>
+          <p class="research-note">PS. the experiment has not established that story training changes faithfulness</p>
         </article>
         <div class="next"><strong>Why this matters</strong>
           <p>Reasoning traces could be useful for oversight of increasingly capable models, but only if they provide
@@ -140,7 +139,7 @@ try { if (localStorage.getItem("portfolio-theme") === "dark") document.documentE
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="kicker">02 / Selected empirical work</p>
+            <p class="kicker">02 / Selected Work</p>
             <h2>Auditing data &amp; testing assumptions</h2>
           </div><span class="quiet">Independent technical reports</span>
         </div>
@@ -155,8 +154,8 @@ try { if (localStorage.getItem("portfolio-theme") === "dark") document.documentE
               <div><b>15.3%</b><span>duplicate rows removed</span></div>
               <div><b>6.8×</b><span>reported CPU latency advantage of XGBoost over GRU</span></div>
             </div>
-            <p>On the audited split: XGBoost RMSE 246.5 vs. GRU 271.4; reported latency 12.1 vs. 82.7 ms per 1,000
-              queries. The report estimates 17.8% inflation in accuracy from random splitting.</p>
+            <!-- <p>On the audited split: XGBoost RMSE 246.5 vs. GRU 271.4; reported latency 12.1 vs. 82.7 ms per 1,000
+              queries. The report estimates 17.8% inflation in accuracy from random splitting.</p> -->
             <div class="links"><a
                 href="assets/A_Forensic_Audit_and_Multi_Horizon_Benchmark_of_Urban_Traffic_Forecasting.pdf">Technical
                 report ↗</a><a href="https://github.com/dumaloocancode/Minor-Project-Sem-6">Code ↗</a></div>
@@ -166,13 +165,13 @@ try { if (localStorage.getItem("portfolio-theme") === "dark") document.documentE
             <h3>FastPath</h3>
             <p>CPU profiling and photometric-IPM refinement for classical lane detection.</p>
             <p class="result">Reduced computation by focusing on the road region, using a compact top-down view and
-              tracking lanes across frames. Evaluated on 891 highway frames.</p>
+              tracking lanes across frames. </p>
             <div class="metrics">
               <div><b>140 FPS</b><span>reported throughput (9.3 ms p95)</span></div>
               <div><b>21×</b><span>reported reduction in frame-to-frame jitter</span></div>
             </div>
-            <p>Reduced active pixels by 58%; stress-tested under shadows. This was classical computer vision, not an LLM
-              inference benchmark.</p>
+            <!-- <p>Reduced active pixels by 58%; stress-tested under shadows. This was classical computer vision, not an LLM
+              inference benchmark.</p> -->
             <div class="links"><a href="assets/FastPath.pdf">Technical report ↗</a><a
                 href="https://github.com/dumaloocancode/Minor-Project-Semester-5">Code ↗</a></div>
           </article>
@@ -208,6 +207,12 @@ try { if (localStorage.getItem("portfolio-theme") === "dark") document.documentE
             <p>Built mobile and web interfaces for an auction marketplace. Details omitted due to NDA</p>
             <div class="links"><a href="#experience">Experience details ↓</a></div>
           </article>
+          <article class="engineer">
+            <p class="kicker">De-Slexia · 2025</p>
+            <h3>Community Help</h3>
+            <p>Developed a chrome extension aimed at helping Dyslexic people. The extension has 728 installs so far!</p>
+            <div class="links">View the extension<a href="https://chromewebstore.google.com/detail/de-slexia/omcnfdbdpnjmnfhdaapjklnmeimialie">here</a></div>
+          </article>
         </div>
         <div class="next"><strong>Longer-term direction</strong>
           <p>Explore how inference-time safety methods can be evaluated for both reliability and computational cost.
@@ -225,7 +230,7 @@ try { if (localStorage.getItem("portfolio-theme") === "dark") document.documentE
         </div>
         <div class="about-grid">
           <div>
-            <p>My broader interests include the societal effects of increasingly capable AI and  I am also interested in model distillation and inference-time safety tools.
+            <p>I am interested in the societal impacts of advanced AI and focus on building practical evaluation and monitoring frameworks to ensure these systems remain reliable and accountable. I am also interested in model distillation and inference-time safety tools.
             </p>
             <p>I'm early in my AI safety research and welcome specific feedback on experimental design, evaluation
               validity and links to related work.</p>
