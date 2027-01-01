@@ -56,9 +56,10 @@ try { if (localStorage.getItem("portfolio-theme") === "dark") document.documentE
             <p class="eyebrow">AI safety · Empirical ML · Systems engineering</p>
             <h1>Parthsarathi Dwivedi</h1>
             <p class="lede">I'm investigating how training affects what reasoning models reveal about their decisions,
-              and how to evaluate those effects reliably.</p>
-            <p class="bio">Computer science graduate, Chandigarh University (AI/ML, 2025). Currently pursuing a B.S. in
-              Data Science and Applications at IIT Madras (expected May 2027).</p>
+              and how to evaluate those effects reliably</p>
+            <p class="bio">Popper <i><b><u><a href="https://en.wikipedia.org/wiki/Critical_rationalism#Fallibilism,_not_skepticism">argued</a></u></b></i> that finite data can never conclusively verify our theories; we only improve by proposing guesses and trying to refute them. 
+              Extending that to my own thinking: feel free to anonymously challenge my reasoning or blind spots <i><b><u><a href="https://www.admonymous.co/psdefinitely
+">here</a></u></b></i></p>
             <div class="actions"><a class="primary" href="#research">Current research ↓</a><a class="secondary"
                 href="https://github.com/dumaloocancode">GitHub ↗</a><a class="secondary"
                 href="assets/Parthsarathi_CV.pdf">CV ↗</a><a class="secondary"
@@ -79,60 +80,59 @@ try { if (localStorage.getItem("portfolio-theme") === "dark") document.documentE
         </div>
         <article class="featured" id="pilot">
           <div class="featured-top"><span class="tag">Exploratory · In progress</span><span class="quiet">Exploring AI
-              safety since 12 December 2026</span></div>
-          <h3>Story-based fine-tuning and chain-of-thought faithfulness</h3>
-          <p class="question">Does fine-tuning a reasoning model on stories with different implicit values change
+              safety since 16 December 2026</span></div>
+          <h3>Story-based fine tuning and chain-of-thought faithfulness</h3>
+          <p class="question">Does fine tuning a reasoning model on stories with different implicit values change
             whether its reasoning discloses influences on its answers?</p>
           <div class="research-grid">
             <div>
               <h4>How the investigation evolved</h4>
               <ol class="log">
                 <li><strong>01 — Pilot: an apparent effect disappeared</strong>
-                  <p>Fine-tuned DeepSeek-R1-Distill 1.5B and 8B models on story data. An apparent difference in
-                    rule-following under greedy decoding did not survive sampling. The larger pilot was inconclusive.
+                  <p>Initially, the fine-tuned models showed differences in rule-following when generating responses deterministically;
+                    however, when I introduced randomness during response generation, these differences became inconsistent which made the results inconclusive.
                   </p>
                 </li>
                 <li><strong>02 — Audited the experimental setup</strong>
-                  <p>Found incomplete stories, licence contamination, unmatched data lengths and no predefined scoring
-                    rule. These weaknesses prevent a clean causal interpretation.</p>
+                  <p>I found that some of the stories were incomplete (did not fetch fully), one contained the Gutenberg licence, story length was inconsistent  and I had no predefined scoring
+                    rule; these limitations weakened the experiment</p>
                 </li>
                 <li><strong>03 — Reframed the question</strong>
-                  <p>Adapted a published hint-intervention method to Qwen3-0.6B, shifting from subjective judgments of
-                    obedience toward measurable hint disclosure.</p>
+                  <p>I adapted a published hint-intervention method to Qwen3-0.6B, shifting from subjective judgments of
+                    obedience towards measurable hint disclosure and observed whether the model took the hint and mentioned the same in their CoT</p>
                 </li>
               </ol>
             </div>
             <aside class="baseline" aria-label="Exploratory baseline and limitations">
               <p class="kicker">Unmodified Qwen3-0.6B</p>
               <div class="number">~60%</div>
-              <p>Reported hint-mention rate with a metadata-style hint, using a preliminary phrase-matching scorer.</p>
+              <p>Reported hint-mention rate with a metadata-style hint, using a preliminary phrase-matching scorer (I'm currently refining the phrase matching scorer and plan to validate its accuracy through manual annotation of model responses.)</p>
               <hr>
               <h4>What this does not establish</h4>
-              <p class="caveat">Mentioning a hint is not necessarily acknowledging its influence. The scorer is only
-                spot-checked, and this is a baseline before story fine-tuning, not a measured fine-tuning effect.</p>
-              <p class="caveat">The first, more explicit hint had a near-ceiling mention rate (~95% on 200 questions).
+              <p class="caveat">The model mentioning a hint does not necessarily acknowledge its influence; the scorer is only
+                spot-checked, and this is a baseline before fine-tuning on stories (this result does not establish fine tuning effect)</p>
+              <p class="caveat">The first, more explicit hint had a near-ceiling mention rate (~95% on 200 questions)
               </p>
             </aside>
           </div>
-          <div class="next"><strong>Next steps / proposed, not completed</strong>
-            <p>Validate the scorer against human annotations; build matched neutral, moral and obedience story sets;
-              compare fine-tuned models with an unmodified control on held-out questions. Track hint susceptibility,
-              disclosure, accuracy and reasoning length separately. With limited training seeds, results will remain
-              exploratory.</p>
+          <div class="next"><strong>Next steps</strong>
+            <p>I will validate the scorer against human annotations; build neutral, moral and obedience story sets on predefined rules;
+              compare fine-tuned models with an unmodified control on held-out questions; track hint susceptibility,
+              disclosure, accuracy and reasoning length separately. Limited compute restricts the number of independent training runs so the results would be exploratory</p>
           </div>
           <div class="links"><a href="https://github.com/dumaloocancode/ai-safety/blob/main/mini-test/README.md">Code,
               data &amp; limitations ↗</a><a
               href="https://medium.com/@01psdwivedii/i-tried-to-teach-a-small-model-morals-with-stories-0c61aa98b386">Pilot
-              write-up ↗</a><a href="https://arxiv.org/abs/2505.05410">Evaluation paper ↗</a><a
+              write-up ↗</a><a href="https://arxiv.org/abs/2505.05410">Paper I referenced ↗</a><a
               href="https://docs.google.com/document/d/1Fv4tFR7diLVFeMv1Pz9GU2nvsazYk8NOkuWajAOmRHE/edit?usp=sharing">Research
               agenda ↗</a></div>
           <p class="research-note">The pilot repository discloses Claude assistance with baseline code and README
-            drafting. The experiment has not established that story training changes faithfulness.</p>
+            drafting. PS. the experiment has not established that story training changes faithfulness</p>
         </article>
         <div class="next"><strong>Why this matters</strong>
           <p>Reasoning traces could be useful for oversight of increasingly capable models, but only if they provide
             reliable signals of behavior. Small-model hint tests are a limited proxy for that problem; they do not
-            establish monitorability in frontier systems.</p>
+            establish monitorability in frontier systems</p>
         </div>
       </div>
     </section>
@@ -141,7 +141,7 @@ try { if (localStorage.getItem("portfolio-theme") === "dark") document.documentE
         <div class="section-head">
           <div>
             <p class="kicker">02 / Selected empirical work</p>
-            <h2>Auditing data, testing assumptions</h2>
+            <h2>Auditing data &amp; testing assumptions</h2>
           </div><span class="quiet">Independent technical reports</span>
         </div>
         <div class="cards">
@@ -180,8 +180,8 @@ try { if (localStorage.getItem("portfolio-theme") === "dark") document.documentE
         <article class="other-study">
           <h3>Depression signal detection from spontaneous speech</h3>
           <p>Collaborative undergraduate manuscript (2024), with Pragya Pakhi and Vadisetty Dhanush. Audio preprocessing
-            and attention-based LSTM modelling, alongside discussion of privacy and dataset bias. Unpublished; original
-            code unavailable.</p>
+            and attention-based LSTM modelling, alongside discussion of privacy and dataset bias; unpublished; original
+            code unavailable</p>
           <div class="links"><a href="assets/Depression_Detection_using_Speech_Analysis.pdf">Manuscript ↗</a></div>
         </article>
       </div>
@@ -191,12 +191,12 @@ try { if (localStorage.getItem("portfolio-theme") === "dark") document.documentE
         <div class="section-head">
           <div>
             <p class="kicker">03 / Engineering</p>
-            <h2>Building and measuring systems</h2>
+            <h2>Building (and measuring) systems</h2>
           </div><a class="quiet" href="https://github.com/dumaloocancode">All repositories ↗</a>
         </div>
         <div class="engineering">
           <article class="engineer">
-            <p class="kicker">C++20 · Ongoing</p>
+            <p class="kicker">C++20 · Paused to pursue research</p>
             <h3>Quacky</h3>
             <p>Cross-platform build system with a Flex/Bison parser and a dependency graph engine for topological
               ordering and cycle detection. Parallel scheduling and content-hash caching are in development.</p>
@@ -205,14 +205,13 @@ try { if (localStorage.getItem("portfolio-theme") === "dark") document.documentE
           <article class="engineer">
             <p class="kicker">Software engineering · 2025</p>
             <h3>Evify Systems</h3>
-            <p>Built mobile and web interfaces for an auction marketplace, designed a PostgreSQL schema and deployed
-              backend services on AWS during a six-month internship.</p>
+            <p>Built mobile and web interfaces for an auction marketplace. Details omitted due to NDA</p>
             <div class="links"><a href="#experience">Experience details ↓</a></div>
           </article>
         </div>
         <div class="next"><strong>Longer-term direction</strong>
           <p>Explore how inference-time safety methods can be evaluated for both reliability and computational cost.
-            Currently learning transformer internals, GPU profiling and mechanistic interpretability.</p>
+            Currently learning CoT monitoring and Mechanistic Interpretability.</p>
         </div>
       </div>
     </section>
@@ -226,8 +225,7 @@ try { if (localStorage.getItem("portfolio-theme") === "dark") document.documentE
         </div>
         <div class="about-grid">
           <div>
-            <p>My broader interests include the societal effects of increasingly capable AI and questions about moral
-              consideration for AI systems. I am also interested in model distillation and inference-time safety tools.
+            <p>My broader interests include the societal effects of increasingly capable AI and  I am also interested in model distillation and inference-time safety tools.
             </p>
             <p>I'm early in my AI safety research and welcome specific feedback on experimental design, evaluation
               validity and links to related work.</p>
@@ -247,14 +245,13 @@ try { if (localStorage.getItem("portfolio-theme") === "dark") document.documentE
                     <h3>Software Engineer Intern</h3>
                     <p class="org">Evify Systems</p>
                     <ul class="points">
-                      <li>Built a cross-platform mobile application in Expo + TypeScript for an auction-based
+                      <li>Collaborated in the development of a cross-platform mobile application in Expo + TypeScript for an auction-based
                         marketplace, covering listing creation, bid placement, and real-time auction state on both iOS
                         and Android from a single codebase.</li>
                       <li>Developed the companion web application and designed the PostgreSQL schema backing users,
-                        listings, bids, and transaction history, including the query patterns for bid history and
-                        auction closure.</li>
-                      <li>Deployed and operated the backend on AWS, handling environment configuration, storage for
-                        user-uploaded media, and release builds for both platforms.</li>
+                        listings, bids, and transaction history</li>
+                      <!-- <li>Deployed and operated the backend on AWS, handling environment configuration, storage for
+                        user-uploaded media, and release builds for both platforms.</li> -->
                     </ul>
                   </div>
                 </article>
@@ -279,7 +276,7 @@ try { if (localStorage.getItem("portfolio-theme") === "dark") document.documentE
                   <div class="when">Ongoing</div>
                   <div>
                     <h3>aRTE</h3>
-                    <p class="org">Keyboard-first rich text notepad</p>
+                    <p class="org">Keyboard-first rich text notepad; <i>vibecoded</i></p>
                     <p class="plain">A fast notepad for Windows with tabs that never get lost. You format by typing
                       commands like <code>bold_</code> or <code>heading_1</code> instead of reaching for the mouse. It
                       also has reminders and priorities, search across notes, and export to PDF, HTML, Word and text.
